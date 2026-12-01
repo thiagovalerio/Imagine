@@ -5,87 +5,85 @@ Enquanto o Thiago está de férias
 
 ---
 
-## O que a automação faz
+## Como funciona
 
-Você passa o nome do filme e a automação:
+A automação vigia duas pastas e converte sozinha tudo o que é colocado nelas:
 
-1. procura o filme na **Claquete**;
-2. baixa o **cartaz** e o link do **trailer**;
-3. converte o cartaz em três tamanhos (`gd.jpg`, `md.jpg`, `pq.jpg`) e o trailer em vídeo com o logo da Moviecom;
-4. junta tudo numa pasta por filme, dentro de uma pasta com a data do dia.
+- um **cartaz** (`.jpg`) colocado em `Cartazes/` vira `gd.jpg`, `md.jpg` e `pq.jpg`;
+- um **link de trailer** colocado num `.txt` em `Trailer/` vira um vídeo `.mp4` com o logo da Moviecom.
 
-Leva de 3 a 10 minutos por lote.
-
----
-
-## Caminho 1: pedir ao Claude (recomendado)
-
-1. No **computador da Tripé** (o mesmo que o Thiago usa), abra o **app do Claude**, na aba **Code**.
-2. Abra uma conversa nova na pasta de trabalho de sempre.
-3. Escreva o pedido assim:
-
-   ```
-   preciso desses materiais:
-
-   * Psicopata Vitoriana
-   * Noite Ainda Mais Infeliz
-   ```
-
-4. O Claude responde com uma tabela dos filmes encontrados e avisa que a automação está rodando. **Deixe a conversa e o computador ligados.**
-5. Quando termina, ele manda outra tabela com os arquivos de cada filme e os links dos trailers.
-
-### Se o Claude disser que não achou o filme
-
-Às vezes a Claquete abrevia o título ou existem dois filmes parecidos.
-
-1. Abra o site da Claquete e procure o filme.
-2. Copie o link da página do filme.
-3. Mande o link para o Claude: `use este link: https://...`
-
----
-
-## Onde ficam os arquivos
+Vocês só precisam **colocar os arquivos**, **esperar** e **organizar a pasta final**.
 
 Pasta do job: `/mnt/ssd2t/JOBS/MovieTv`
 
-| O que | Onde |
-|---|---|
-| Materiais prontos (cartaz + trailer) | `Cartazes/Saída/AAAA-MM-DD/<Nome do filme>/` |
-| Trailers convertidos (cópia) | `Trailer/Saída/` |
-| Avisos sobre o logo cobrindo algo no trailer | `Trailer/Saída/_avisos/` |
-| Motivo de erros | `.log` na pasta `Erro/` |
-
-Cada pasta de filme deve ter: `gd.jpg`, `md.jpg`, `pq.jpg` e `<Nome> trailer.mp4`.
-Trailers com menos de 1 minuto também ganham uma versão **videowall**.
-
 ---
 
-## Caminho 2: manual (se o Claude não estiver disponível)
+## Passo 1: achar o filme na Claquete
 
-A automação vigia as pastas sozinha. Basta colocar os arquivos lá:
+1. Abra o site da **Claquete** e procure o filme pelo nome (ou pelo calendário de estreias do mês).
+2. Confira se é **o filme certo**. A Claquete às vezes abrevia o título, e pode haver filmes com nomes parecidos (ex.: "O Nascimento" × "O Nascimento de Cristo: Zero D.C.").
+3. Deixe a página do filme aberta.
 
-1. **Cartaz:** salve a imagem do cartaz (JPG) em `Cartazes/`, com o nome do filme.
-   Ex.: `Cartazes/Psicopata Vitoriana.jpg`
-   Na Claquete, o cartaz grande fica no endereço `fotos/filmes/poster/<id>_grande.jpg`.
-2. **Trailer:** crie ou edite um `.txt` em `Trailer/` com uma linha por filme:
+## Passo 2: baixar o cartaz
+
+1. Na página do filme, clique com o botão direito no cartaz e escolha **"Abrir imagem em nova aba"**.
+2. O endereço termina em `_grande.jpg` (ex.: `.../fotos/filmes/poster/17471_grande.jpg`). Se terminar diferente, troque o final para `_grande.jpg`, que é a versão em tamanho grande (500×735).
+3. Salve a imagem **com o nome do filme** dentro de `Cartazes/`.
+   Ex.: `/mnt/ssd2t/JOBS/MovieTv/Cartazes/Psicopata Vitoriana.jpg`
+
+## Passo 3: pegar o link do trailer
+
+1. Na página do filme, dê play no trailer e abra o vídeo no YouTube (clique no logo do YouTube no player).
+2. Copie o endereço do vídeo, no formato `https://www.youtube.com/watch?v=...`.
+   Se a Claquete não tiver trailer, procure no YouTube, de preferência no canal oficial da distribuidora.
+
+## Passo 4: mandar o trailer para a automação
+
+1. Em `Trailer/`, crie um arquivo de texto (ex.: `pedidos.txt`) ou abra o que já existir.
+2. Escreva **uma linha por filme**, com o nome, uma barra vertical e o link:
    ```
    Psicopata Vitoriana | https://www.youtube.com/watch?v=Sfcx1PaREBM
+   Noite Ainda Mais Infeliz | https://www.youtube.com/watch?v=JysxgGOqUgw
    ```
-3. Espere de 3 a 10 minutos e confira:
-   - cartaz em `Cartazes/Saída/<Nome>/`
-   - trailer em `Trailer/Saída/<Nome> trailer.mp4`
-4. Copie o trailer para a pasta do cartaz e mova a pasta para `Cartazes/Saída/<data de hoje>/`.
+3. Salve o arquivo.
 
-**Regras do nome:** use exatamente o mesmo nome no `.jpg` e no `.txt`. Troque `:` por ` -`
-(ex.: `Duna: Parte 3` vira `Duna - Parte 3`).
+**Regras do nome (importante):**
+- Use **exatamente o mesmo nome** no `.jpg` e no `.txt`, com as mesmas maiúsculas, acentos e espaços.
+- Troque `:` por ` -` (ex.: `Duna: Parte 3` vira `Duna - Parte 3`).
 
----
+## Passo 5: esperar a conversão (3 a 10 minutos)
 
-## Checklist antes de enviar ao cliente
+Confira se apareceram:
+
+- `Cartazes/Saída/<Nome do filme>/` com `gd.jpg`, `md.jpg` e `pq.jpg`;
+- `Trailer/Saída/<Nome do filme> trailer.mp4`;
+- se o trailer tiver menos de 1 minuto, também uma versão **videowall** em `Trailer/Saída/`.
+
+Se depois de 15 minutos nada aparecer, veja a pasta `Erro/` (ver "Problemas comuns").
+
+## Passo 6: organizar a pasta final
+
+1. **Copie** (não mova) o `<Nome> trailer.mp4`, e o videowall se houver, de `Trailer/Saída/` para `Cartazes/Saída/<Nome do filme>/`.
+2. Em `Cartazes/Saída/`, crie uma pasta com a data de hoje no formato `AAAA-MM-DD` (ex.: `2026-12-15`), se ela ainda não existir.
+3. **Mova** a pasta do filme para dentro da pasta da data.
+
+Resultado final:
+
+```
+Cartazes/Saída/2026-12-15/
+└── Psicopata Vitoriana/
+    ├── gd.jpg
+    ├── md.jpg
+    ├── pq.jpg
+    └── Psicopata Vitoriana trailer.mp4
+```
+
+## Passo 7: conferir antes de enviar
 
 - [ ] A pasta tem `gd`, `md`, `pq` e o trailer.
 - [ ] O cartaz é do filme certo (confira o título e a arte).
-- [ ] Se houver aviso em `_avisos/`, abra a imagem e veja se o logo está cobrindo texto ou marca do trailer.
+- [ ] O trailer é do filme certo (assista ao começo).
+- [ ] Veja se há aviso em `Trailer/Saída/_avisos/` com o nome do filme. Se houver, abra a imagem e verifique se o logo da Moviecom está cobrindo algum texto ou marca do trailer.
 
 ---
 
@@ -93,10 +91,12 @@ A automação vigia as pastas sozinha. Basta colocar os arquivos lá:
 
 | Sintoma | O que fazer |
 |---|---|
-| Trailer não baixa, filme de terror ou adulto | Restrição de idade no YouTube. Procure outro link do trailer (canal oficial da distribuidora) ou baixe o vídeo manualmente. |
-| Erro "Please sign in" no `.log` | Os cookies do YouTube venceram. É preciso renovar o arquivo `/opt/movietv/cookies.txt`; as instruções estão no `LEIA-ME.txt` em `_automacao/`. Se não conseguirem, chamem o suporte. |
-| Baixou o filme errado | Apague o `.jpg` em `Cartazes/` e a linha no `.txt` antes da conversão, ou apague depois a pasta em `Cartazes/Saída`. Peça de novo usando o link da Claquete. |
-| Nada aparece depois de 15 min | Confira se o computador está ligado e veja a pasta `Erro/`. |
+| O trailer não baixa (comum em filmes de terror ou adultos) | O vídeo tem restrição de idade no YouTube. Tente outro link do mesmo trailer (outro canal oficial). Se nenhum funcionar, baixe o trailer de outra fonte e avise o Thiago na volta. |
+| Erro "Please sign in" no `.log` da pasta `Erro/` | O acesso da automação ao YouTube venceu. A solução está no `LEIA-ME.txt` (veja abaixo). Se não conseguirem, guardem os pedidos e chamem o suporte. Os cartazes continuam funcionando normalmente. |
+| Converteu o filme errado | Apague a pasta errada em `Cartazes/Saída/` e o trailer errado em `Trailer/Saída/`. Refaça os passos 2 a 4 com o filme certo. |
+| Colocou o filme errado e percebeu antes da conversão | Apague o `.jpg` de `Cartazes/` e a linha do `.txt`. |
+| O cartaz saiu, mas o trailer não (ou o contrário) | Confira se o nome está **idêntico** no `.jpg` e no `.txt`. |
+| Nada aparece depois de 15 min | Confira se o computador da Tripé está ligado e veja a pasta `Erro/`. |
 
 ---
 
